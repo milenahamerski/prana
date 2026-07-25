@@ -1,0 +1,178 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * PRANA — Design System
+ * Yoga, meditation & wellness marketplace.
+ * Nature, roots, warm paper. Cormorant Garamond + Inter.
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* PRANA — Paper & Earth foundation */
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-earth: var(--earth);
+  --color-clay: var(--clay);
+  --color-sage: var(--sage);
+  --color-dark-text: var(--dark-text);
+  --color-ink: var(--dark-text);
+
+  /* 7 Chakras — exact PRANA hex */
+  --color-chakra-root: var(--chakra-root);
+  --color-chakra-sacral: var(--chakra-sacral);
+  --color-chakra-solar: var(--chakra-solar);
+  --color-chakra-heart: var(--chakra-heart);
+  --color-chakra-throat: var(--chakra-throat);
+  --color-chakra-thirdeye: var(--chakra-thirdeye);
+  --color-chakra-crown: var(--chakra-crown);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Paper & Earth */
+  --cream: #F7F2EA;
+  --sand: #E6DCCF;
+  --earth: #807063;
+  --clay: #A88567;
+  --sage: #92977E;
+  --dark-text: #2B2623;
+
+  /* 7 Chakras (PRANA spec) */
+  --chakra-root: #A63A24;
+  --chakra-sacral: #D96E28;
+  --chakra-solar: #D49B35;
+  --chakra-heart: #7D8B57;
+  --chakra-throat: #65849E;
+  --chakra-thirdeye: #5E5274;
+  --chakra-crown: #A67C92;
+
+  /* Semantic — light (paper) */
+  --background: var(--cream);
+  --foreground: var(--dark-text);
+  --card: #FFFDF9;
+  --card-foreground: var(--dark-text);
+  --popover: #FFFDF9;
+  --popover-foreground: var(--dark-text);
+  --primary: var(--clay);
+  --primary-foreground: #FFFDF9;
+  --secondary: var(--sand);
+  --secondary-foreground: var(--dark-text);
+  --muted: var(--sand);
+  --muted-foreground: var(--earth);
+  --accent: var(--sage);
+  --accent-foreground: var(--dark-text);
+  --destructive: #A63A24;
+  --destructive-foreground: #FFFDF9;
+  --border: color-mix(in oklab, var(--earth) 18%, transparent);
+  --input: color-mix(in oklab, var(--earth) 18%, transparent);
+  --ring: var(--clay);
+}
+
+.dark {
+  --background: #1B1613;
+  --foreground: #EFE7DA;
+  --card: #241D18;
+  --card-foreground: #EFE7DA;
+  --popover: #241D18;
+  --popover-foreground: #EFE7DA;
+  --primary: var(--clay);
+  --primary-foreground: #1B1613;
+  --secondary: #2E2621;
+  --secondary-foreground: #EFE7DA;
+  --muted: #2E2621;
+  --muted-foreground: #B5A796;
+  --accent: var(--sage);
+  --accent-foreground: #1B1613;
+  --destructive: #C25A44;
+  --destructive-foreground: #EFE7DA;
+  --border: rgba(255,255,255,0.08);
+  --input: rgba(255,255,255,0.10);
+  --ring: var(--clay);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background-color: color-mix(in oklab, var(--clay) 30%, transparent); }
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "liga", "dlig";
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+@utility animate-fade-up { animation: fadeUp 0.9s cubic-bezier(0.32,0.72,0,1) both; }
+@utility animate-breathe { animation: breathe 5s ease-in-out infinite; }
+
+/* Paper texture — subtle grain via layered gradients */
+@utility paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(168,133,103,0.05), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(146,151,126,0.06), transparent 45%);
+}
