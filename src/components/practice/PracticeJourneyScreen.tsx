@@ -2,7 +2,26 @@ import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { MOCK_CHAKRA_ACHIEVEMENTS } from '../../data/mockData';
-import { LotusIcon, StarIcon, CheckIcon } from '../icons';
+import {
+  ChakraRoot,
+  ChakraSacral,
+  ChakraSolar,
+  ChakraHeart,
+  ChakraThroat,
+  ChakraThirdEye,
+  ChakraCrown,
+  CheckIcon,
+} from '../icons';
+
+const CHAKRA_ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
+  Root: ChakraRoot,
+  Sacral: ChakraSacral,
+  'Solar Plexus': ChakraSolar,
+  Heart: ChakraHeart,
+  Throat: ChakraThroat,
+  'Third Eye': ChakraThirdEye,
+  Crown: ChakraCrown,
+};
 
 export const PracticeJourneyScreen: React.FC = () => {
   const { user } = useAuth();
@@ -69,57 +88,66 @@ export const PracticeJourneyScreen: React.FC = () => {
         </div>
 
         <div className="space-y-3">
-          {MOCK_CHAKRA_ACHIEVEMENTS.map((ach) => (
-            <div
-              key={ach.id}
-              className={`p-4 rounded-3xl border transition-all ${
-                ach.isUnlocked
-                  ? 'bg-card border-border shadow-xs'
-                  : 'bg-card/40 border-border/40 opacity-80'
-              }`}
-            >
-              <div className="flex items-center space-x-3">
-                <div
-                  className="w-10 h-10 rounded-2xl flex items-center justify-center text-white shadow-xs font-bold text-sm"
-                  style={{ backgroundColor: ach.color }}
-                >
-                  {ach.isUnlocked ? <CheckIcon className="w-5 h-5" /> : <LotusIcon className="w-5 h-5" />}
-                </div>
+          {MOCK_CHAKRA_ACHIEVEMENTS.map((ach) => {
+            const ChakraIconComponent = CHAKRA_ICON_MAP[ach.chakra] || ChakraRoot;
 
-                <div className="flex-1 text-left space-y-0.5">
-                  <div className="flex justify-between items-center">
-                    <h4 className="font-display text-sm font-medium text-foreground">
-                      {ach.name}
-                    </h4>
+            return (
+              <div
+                key={ach.id}
+                className={`p-4 rounded-3xl border transition-all ${
+                  ach.isUnlocked
+                    ? 'bg-card border-border shadow-xs'
+                    : 'bg-card/40 border-border/40 opacity-80'
+                }`}
+              >
+                <div className="flex items-center space-x-3">
+                  <div
+                    className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-xs font-bold text-sm relative"
+                    style={{ backgroundColor: ach.color }}
+                  >
+                    <ChakraIconComponent className="w-6 h-6 stroke-[1.5]" />
                     {ach.isUnlocked && (
-                      <span className="text-[10px] font-semibold text-chakra-heart bg-chakra-heart/15 px-2 py-0.5 rounded-full">
-                        Unlocked
+                      <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-chakra-heart text-white flex items-center justify-center border border-card text-[9px]">
+                        <CheckIcon className="w-2.5 h-2.5" />
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs text-muted-foreground">
-                    {ach.description}
-                  </p>
-
-                  {!ach.isUnlocked && (
-                    <div className="space-y-1 pt-1">
-                      <div className="flex justify-between text-[10px] text-muted-foreground">
-                        <span>Progress</span>
-                        <span>{ach.progressPercent}%</span>
-                      </div>
-                      <div className="w-full h-1.5 rounded-full bg-secondary overflow-hidden">
-                        <div
-                          className="h-full transition-all"
-                          style={{ width: `${ach.progressPercent}%`, backgroundColor: ach.color }}
-                        />
-                      </div>
+                  <div className="flex-1 text-left space-y-0.5">
+                    <div className="flex justify-between items-center">
+                      <h4 className="font-display text-sm font-medium text-foreground">
+                        {ach.name}
+                      </h4>
+                      {ach.isUnlocked && (
+                        <span className="text-[10px] font-semibold text-chakra-heart bg-chakra-heart/15 px-2 py-0.5 rounded-full">
+                          Unlocked
+                        </span>
+                      )}
                     </div>
-                  )}
+
+                    <p className="text-xs text-muted-foreground">
+                      {ach.description}
+                    </p>
+
+                    {!ach.isUnlocked && (
+                      <div className="space-y-1 pt-1">
+                        <div className="flex justify-between text-[10px] text-muted-foreground">
+                          <span>Progress</span>
+                          <span>{ach.progressPercent}%</span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-secondary overflow-hidden">
+                          <div
+                            className="h-full transition-all"
+                            style={{ width: `${ach.progressPercent}%`, backgroundColor: ach.color }}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
