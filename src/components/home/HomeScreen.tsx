@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { MOCK_STUDIOS, MOCK_BOOKINGS, MOCK_WORKSHOPS } from '../../data/mockData';
-import { SearchIcon, StarIcon, MapPinIcon, QrCodeIcon, CalendarIcon, HeartIcon } from '../icons';
+import { SearchIcon, StarIcon, MapPinIcon, QrCodeIcon, CalendarIcon, HeartIcon, LotusIcon } from '../icons';
 
 interface HomeScreenProps {
   onSelectStudio: (studioId: string) => void;
@@ -21,7 +21,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectStudio, onOpenQr
       <div className="flex items-center justify-between">
         <div>
           <h2 className="font-display text-2xl font-light text-foreground">
-            {t('namasteGreeting')}, {user?.name.split(' ')[0] || 'Practitioner'} ✨
+            {t('namasteGreeting')}, {user?.name.split(' ')[0] || 'Practitioner'}
           </h2>
           <p className="text-xs text-muted-foreground">
             May your flow today bring peace & mindfulness.
@@ -199,7 +199,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectStudio, onOpenQr
                 </p>
                 <div className="flex items-center space-x-2 text-[11px] text-muted-foreground pt-1">
                   <span className="flex items-center">
-                    <CalendarIcon className="w-3 h-3 mr-1 text-primary" />
+                    <CalendarIcon className="w-3.5 h-3.5 mr-1 text-primary" />
                     {workshop.date}
                   </span>
                   <span>•</span>
@@ -217,8 +217,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectStudio, onOpenQr
         <p className="text-xs text-foreground italic leading-relaxed">
           "{t('dailyWisdomSub')}"
         </p>
-        <div className="text-[10px] text-muted-foreground pt-1">
-          Lotus Points Earned Today: <span className="font-semibold text-chakra-solar">+20 🪷</span>
+        <div className="text-[10px] text-muted-foreground pt-1 flex items-center">
+          <span>Lotus Points Earned Today:</span>
+          <span className="font-semibold text-chakra-solar flex items-center ml-1">
+            +20 <LotusIcon className="w-3 h-3 ml-0.5 text-chakra-solar inline" />
+          </span>
         </div>
       </div>
     </div>

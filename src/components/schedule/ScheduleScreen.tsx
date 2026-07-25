@@ -258,7 +258,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({ onOpenQrModal })
             </div>
 
             <p className="text-[11px] text-muted-foreground">
-              🌿 Free cancellation up to 2 hours before the session start time.
+              Free cancellation up to 2 hours before the session start time.
             </p>
 
             <Button

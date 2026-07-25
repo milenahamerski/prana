@@ -36,7 +36,7 @@ const translations: Record<Language, Translations> = {
     recoverPasswordSub: 'Enter your registered email to receive a recovery link.',
     sendRecoveryLink: 'Send Recovery Link',
     backToLogin: 'Back to Login',
-    recoverySentTitle: 'Check Your Inbox 📩',
+    recoverySentTitle: 'Check Your Inbox',
     recoverySentMsg: 'We sent a password reset link to your email.',
 
     // Navigation
@@ -140,7 +140,7 @@ const translations: Record<Language, Translations> = {
     recoverPasswordSub: 'Digite seu e-mail cadastrado para receber um link de recuperação.',
     sendRecoveryLink: 'Enviar Link de Recuperação',
     backToLogin: 'Voltar para o Login',
-    recoverySentTitle: 'Verifique seu E-mail 📩',
+    recoverySentTitle: 'Verifique seu E-mail',
     recoverySentMsg: 'Enviamos um link de redefinição para o seu e-mail.',
 
     // Navigation

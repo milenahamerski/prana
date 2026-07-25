@@ -381,7 +381,7 @@ export const MOCK_CHAKRA_ACHIEVEMENTS: ChakraAchievement[] = [
 export const MOCK_NOTIFICATIONS: NotificationItem[] = [
   {
     id: 'notif_01',
-    title: 'Booking Confirmed ✨',
+    title: 'Booking Confirmed',
     message: 'Your spot for Morning Sun Salutations at Lotus Sanctuary is reserved for tomorrow 07:30.',
     timestamp: '10 mins ago',
     type: 'booking',
@@ -389,7 +389,7 @@ export const MOCK_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: 'notif_02',
-    title: 'Waitlist Spot Opened 🌿',
+    title: 'Waitlist Spot Opened',
     message: 'A spot freed up for Candlelight Yin! You have 30 minutes to claim your spot.',
     timestamp: '2 hours ago',
     type: 'waitlist',
@@ -397,7 +397,7 @@ export const MOCK_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: 'notif_03',
-    title: 'New Workshop Announced 🕉️',
+    title: 'New Workshop Announced',
     message: 'Lotus Sanctuary added Sacred Sound Bath with Master Tenzin Norbu on Aug 2.',
     timestamp: 'Yesterday',
     type: 'studio',

@@ -156,7 +156,7 @@ export const StudioDetailsScreen: React.FC<StudioDetailsScreenProps> = ({
             rel="noreferrer"
             className="flex items-center justify-center space-x-1.5 py-2.5 rounded-2xl bg-card border border-border/60 text-xs font-medium hover:bg-secondary transition-all"
           >
-            <span className="text-chakra-heart">💬</span>
+            <PhoneIcon className="w-3.5 h-3.5 text-chakra-heart" />
             <span>{t('whatsappStudio')}</span>
           </a>
           <a

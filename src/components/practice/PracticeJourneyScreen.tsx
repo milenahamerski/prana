@@ -11,6 +11,8 @@ import {
   ChakraThirdEye,
   ChakraCrown,
   CheckIcon,
+  IconEnergy,
+  LotusIcon,
 } from '../icons';
 
 const CHAKRA_ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
@@ -42,7 +44,7 @@ export const PracticeJourneyScreen: React.FC = () => {
       {/* Primary Metrics Grid */}
       <div className="grid grid-cols-2 gap-3">
         <div className="p-4 rounded-3xl bg-card border border-border/60 shadow-xs text-left space-y-1 relative overflow-hidden">
-          <div className="absolute top-2 right-3 text-lg opacity-80">🔥</div>
+          <IconEnergy className="absolute top-3 right-3 w-5 h-5 text-chakra-solar opacity-80" />
           <span className="eyebrow text-chakra-solar">{t('currentStreak')}</span>
           <h3 className="font-display text-3xl font-bold text-foreground">
             {user?.streakDays || 7} <span className="text-sm font-normal text-muted-foreground">Days</span>
@@ -51,7 +53,7 @@ export const PracticeJourneyScreen: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-3xl bg-card border border-border/60 shadow-xs text-left space-y-1 relative overflow-hidden">
-          <div className="absolute top-2 right-3 text-lg opacity-80">🪷</div>
+          <LotusIcon className="absolute top-3 right-3 w-5 h-5 text-chakra-heart opacity-80" />
           <span className="eyebrow text-chakra-heart">Lotus Points</span>
           <h3 className="font-display text-3xl font-bold text-foreground">
             {user?.lotusPoints || 480}

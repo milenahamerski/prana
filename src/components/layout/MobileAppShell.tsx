@@ -8,7 +8,7 @@ import { SignupScreen } from '../auth/SignupScreen';
 import { ForgotPasswordScreen } from '../auth/ForgotPasswordScreen';
 import { BottomNavigation } from './BottomNavigation';
 import { NotificationDrawer } from '../notifications/NotificationDrawer';
-import { LotusIcon, BellIcon, MoonIcon, SunIcon } from '../icons';
+import { LotusIcon, BellIcon, MoonIcon, SunIcon, IconEnergy } from '../icons';
 
 interface MobileAppShellProps {
   children?: React.ReactNode;
@@ -46,9 +46,9 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({ children }) => {
           <div className="flex items-center space-x-2">
             {/* Streak Counter Pill */}
             {user && (
-              <div className="flex items-center space-x-1 px-2.5 py-1 rounded-full bg-chakra-solar/15 text-chakra-solar border border-chakra-solar/30 text-xs font-semibold">
-                <span>🔥</span>
-                <span>{user.streakDays}d</span>
+              <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-chakra-solar/15 text-chakra-solar border border-chakra-solar/30 text-xs font-semibold">
+                <IconEnergy className="w-3.5 h-3.5" />
+                <span>{user.streakDays}d Flow</span>
               </div>
             )}
 
