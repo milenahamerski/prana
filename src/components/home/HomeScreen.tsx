@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { MOCK_STUDIOS, MOCK_BOOKINGS, MOCK_WORKSHOPS } from '../../data/mockData';
+import { MOCK_BOOKINGS } from '../../data/mockData';
 import { SearchIcon, StarIcon, MapPinIcon, QrCodeIcon, CalendarIcon, HeartIcon, LotusIcon, IconTimer } from '../icons';
+import { useQuery } from '@tanstack/react-query';
+import { getStudios, getWorkshops } from '../../api/queries';
 
 interface HomeScreenProps {
   onSelectStudio: (studioId: string) => void;
@@ -12,6 +14,9 @@ interface HomeScreenProps {
 export const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectStudio, onOpenQrModal }) => {
   const { user, setActiveTab, toggleFavoriteStudio } = useAuth();
   const { t } = useLanguage();
+
+  const { data: studios = [] } = useQuery({ queryKey: ['studios'], queryFn: () => getStudios() });
+  const { data: workshops = [] } = useQuery({ queryKey: ['workshops'], queryFn: () => getWorkshops() });
 
   const upcomingBooking = MOCK_BOOKINGS.find((b) => b.status === 'confirmed');
 
@@ -100,8 +105,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectStudio, onOpenQr
           </button>
         </div>
 
-        <div className="flex space-x-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4">
-          {MOCK_STUDIOS.map((studio) => (
+        <div className="flex space-x-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 pr-8">
+          {studios.map((studio) => (
             <div
               key={studio.id}
               onClick={() => onSelectStudio(studio.id)}
@@ -176,7 +181,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectStudio, onOpenQr
         </div>
 
         <div className="space-y-3">
-          {MOCK_WORKSHOPS.map((workshop) => (
+          {workshops.map((workshop) => (
             <div
               key={workshop.id}
               onClick={() => onSelectStudio(workshop.studioId)}

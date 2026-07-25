@@ -74,7 +74,7 @@ export const MobileAppShell: React.FC<MobileAppShellProps> = ({ children }) => {
         </header>
 
         {/* Main Screen Content */}
-        <main className="flex-1 overflow-y-auto w-full no-scrollbar pb-4">
+        <main className="flex-1 overflow-y-auto w-full no-scrollbar pb-24">
           {children}
         </main>
 
