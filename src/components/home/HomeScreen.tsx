@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { MOCK_STUDIOS, MOCK_BOOKINGS, MOCK_WORKSHOPS } from '../../data/mockData';
-import { SearchIcon, StarIcon, MapPinIcon, QrCodeIcon, CalendarIcon, HeartIcon, LotusIcon } from '../icons';
+import { SearchIcon, StarIcon, MapPinIcon, QrCodeIcon, CalendarIcon, HeartIcon, LotusIcon, IconTimer } from '../icons';
 
 interface HomeScreenProps {
   onSelectStudio: (studioId: string) => void;
@@ -78,8 +78,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectStudio, onOpenQr
                 onClick={onOpenQrModal}
                 className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-all shadow-xs"
               >
-                <QrCodeIcon className="w-3.5 h-3.5" />
-                <span>{t('checkInQr')}</span>
+                <IconTimer className="w-3.5 h-3.5" />
+                <span>Fazer Check-in</span>
               </button>
             </div>
           </div>

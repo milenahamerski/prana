@@ -9,14 +9,14 @@ import { StudioDetailsScreen } from './components/studio/StudioDetailsScreen';
 import { ScheduleScreen } from './components/schedule/ScheduleScreen';
 import { PracticeJourneyScreen } from './components/practice/PracticeJourneyScreen';
 import { ProfileScreen } from './components/profile/ProfileScreen';
-import { QrCheckInModal } from './components/booking/QrCheckInModal';
+import { WellhubCheckInModal } from './components/booking/WellhubCheckInModal';
 import { YogaClass, Booking } from './types';
 import { MOCK_BOOKINGS } from './data/mockData';
 
 const MainAppContent: React.FC = () => {
   const { activeTab, selectedStudioId, setSelectedStudioId, setActiveTab } = useAuth();
-  const [isQrModalOpen, setIsQrModalOpen] = useState(false);
-  const [activeBookingForQr, setActiveBookingForQr] = useState<Booking | null>(MOCK_BOOKINGS[0]);
+  const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false);
+  const [activeBookingForCheckIn, setActiveBookingForCheckIn] = useState<Booking | null>(MOCK_BOOKINGS[0]);
 
   const handleSelectStudio = (studioId: string) => {
     setSelectedStudioId(studioId);
@@ -48,25 +48,25 @@ const MainAppContent: React.FC = () => {
       {activeTab === 'home' && (
         <HomeScreen
           onSelectStudio={handleSelectStudio}
-          onOpenQrModal={() => setIsQrModalOpen(true)}
+          onOpenQrModal={() => setIsCheckInModalOpen(true)}
         />
       )}
       {activeTab === 'discover' && (
         <DiscoverScreen onSelectStudio={handleSelectStudio} />
       )}
       {activeTab === 'schedule' && (
-        <ScheduleScreen onOpenQrModal={() => setIsQrModalOpen(true)} />
+        <ScheduleScreen onOpenQrModal={() => setIsCheckInModalOpen(true)} />
       )}
       {activeTab === 'practice' && <PracticeJourneyScreen />}
       {activeTab === 'profile' && (
         <ProfileScreen onSelectStudio={handleSelectStudio} />
       )}
 
-      {/* QR Check-In Modal */}
-      <QrCheckInModal
-        booking={activeBookingForQr}
-        isOpen={isQrModalOpen}
-        onClose={() => setIsQrModalOpen(false)}
+      {/* Wellhub Check-In Modal */}
+      <WellhubCheckInModal
+        booking={activeBookingForCheckIn}
+        isOpen={isCheckInModalOpen}
+        onClose={() => setIsCheckInModalOpen(false)}
       />
     </>
   );

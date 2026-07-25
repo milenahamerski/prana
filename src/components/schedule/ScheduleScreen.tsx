@@ -122,7 +122,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({ onOpenQrModal })
               onClick={onOpenQrModal}
               className="text-[11px] text-primary font-semibold hover:underline"
             >
-              View Pass
+              Fazer Check-in
             </button>
           </div>
           {userBookings.slice(0, 1).map((bk) => (
@@ -295,7 +295,7 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({ onOpenQrModal })
               }}
               className="w-full h-11 rounded-2xl bg-primary text-primary-foreground font-medium text-xs shadow-xs"
             >
-              View QR Pass
+              Fazer Check-in
             </Button>
           </div>
         </div>
